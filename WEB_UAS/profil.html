@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Desa — Desa Karanganom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-logo">
+      <img src="assets/gambar/logoweb.png" alt="Logo Desa">
+    </div>
+    <div class="splash-judul">Profil Desa</div>
+    <div class="splash-subjudul">Desa Karanganom — Klaten, Jawa Tengah</div>
+    <div class="splash-bar"><div class="splash-bar-isi"></div></div>
+  </div>
+
+  <div id="toast-nav"></div>
+
+  <!-- Toast selamat datang (dikelola main.js) -->
+  <div id="toast-sambut"><span class="toast-sambut-pesan"></span><button class="toast-sambut-tutup">✕</button></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="assets/gambar/logoweb.png" alt="Logo Desa Karanganom">
+      </div>
+      <div class="brand-teks">
+        <h1>Desa Karanganom</h1>
+        <span>Kec. Klaten Utara</span>
+      </div>
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html"> Beranda</a></li>
+        <li><a href="profil.html"> Profil</a></li>
+        <li><a href="galeri.html"> Galeri</a></li>
+        <li><a href="unduhan.html"> Unduhan</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <section style="background:linear-gradient(135deg,var(--biru-tua),var(--biru-utama),#0077B6);padding:60px 5%;text-align:center;color:white;">
+    <div class="hero-badge" style="margin-bottom:14px;">👥 Tentang Desa</div>
+    <h2 style="font-family:var(--font-judul);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:10px;">
+      Profil Desa Karanganom
+    </h2>
+    <p style="color:var(--biru-terang);font-size:.98rem;max-width:500px;margin:0 auto;">
+      Mengenal lebih dalam tentang sejarah, visi-misi, dan struktur pemerintahan Desa Karanganom.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="section section-putih">
+      <div class="profil-grid">
+        <div class="profil-kartu-utama fade-up">
+          <h3 style="font-family:var(--font-judul);font-size:1.2rem;color:var(--biru-tua);margin-bottom:6px;">📋 Informasi Umum Desa</h3>
+          <p style="font-size:.85rem;color:var(--abu-teks);margin-bottom:16px;">Data instansi PPID Desa Karanganom resmi.</p>
+          <table class="info-tabel">
+            <tr><td>Nama Desa</td><td>Karanganom</td></tr>
+            <tr><td>Kecamatan</td><td>Klaten Utara</td></tr>
+            <tr><td>Kabupaten</td><td>Klaten</td></tr>
+            <tr><td>Provinsi</td><td>Jawa Tengah</td></tr>
+            <tr><td>Kode Pos</td><td>57438</td></tr>
+            <tr><td>Alamat Kantor</td><td>Jl. Dr Sutomo No 1 Desa Karanganom</td></tr>
+            <tr><td>Jumlah Penduduk</td><td>3.500 jiwa (Estimasi)</td></tr>
+            <tr><td>Jumlah RT/RW</td><td>15 Elemen Wilayah</td></tr>
+            <tr><td>Batas Wilayah</td><td>Kecamatan Klaten Utara dan Sekitarnya</td></tr>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="kartu fade-up" style="border-top-color:var(--biru-muda);">
+            <div class="avatar-kepala">👩‍💼</div>
+            <h3>Ibu Tri Handayani, S.Pd.</h3>
+            <span>Kepala Desa Karanganom</span>
+            <p style="font-size:.82rem;opacity:.75;margin-top:12px;line-height:1.6;">
+              "Mewujudkan pelayanan prima, keterbukaan informasi publik, serta keharmonisan bagi seluruh warga Desa Karanganom."
+            </p>
+          </div>
+          <div class="kartu fade-up" style="border-top-color:var(--biru-muda);">
+            <div class="kartu-ikon ikon-biru">📞</div>
+            <h3>Kontak Balai Desa</h3>
+            <table class="info-tabel" style="margin-top:8px;">
+              <tr><td>Telepon</td><td>081225311150</td></tr>
+              <tr><td>Email</td><td>desakaranganom.klatenutara@gmail.com</td></tr>
+              <tr><td>Jam Buka</td><td>Sen–Jum 08.00–15.00</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-abu">
+      <div class="section-header fade-up">
+        <span class="label">🌟 Arah Pembangunan</span>
+        <h2>Visi & Misi Desa</h2>
+        <div class="garis-hias"></div>
+      </div>
+      <div class="grid-3">
+        <div class="kartu fade-up" style="border-top-color:var(--kuning);grid-column:1/-1;">
+          <div class="kartu-ikon ikon-kuning">🎯</div>
+          <h3>Visi Desa</h3>
+          <p style="font-size:1rem;font-style:italic;color:var(--hitam-lembut);">
+            "Mewujudkan tata kelola Pemerintahan Desa Karanganom yang transparan, akuntabel, responsif, dan adil demi kesejahteraan serta keterbukaan informasi masyarakat."
+          </p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-hijau">🏗️</div>
+          <h3>Misi 1: Infrastruktur</h3>
+          <p>Meningkatkan sarana prasarana tata ruang desa terpadu yang ramah lingkungan dan merata.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-biru">📚</div>
+          <h3>Misi 2: Pelayanan Publik</h3>
+          <p>Mengoptimalkan reformasi birokrasi tingkat desa melalui adopsi platform digital yang transparan.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-kuning">💰</div>
+          <h3>Misi 3: Pemberdayaan</h3>
+          <p>Mendorong kemandirian ekonomi sektor UMKM lokal melalui penyuluhan inovatif yang berkelanjutan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-hijau">
+      <div class="section-header fade-up">
+        <span class="label">🏛️ Pemerintahan</span>
+        <h2>Struktur Perangkat Desa</h2>
+        <div class="garis-hias"></div>
+        <p>Pemerintah Desa Karanganom, Kecamatan Klaten Utara.</p>
+      </div>
+      <div class="org-grid">
+        <div class="org-item fade-up">
+          <div class="org-avatar" style="background:rgba(255,214,0,.25);">👩‍💼</div>
+          <h4>Tri Handayani, S.Pd.</h4><p>Kepala Desa</p>
+        </div>
+        <div class="org-item fade-up">
+          <div class="org-avatar" style="background:rgba(30,136,229,.2);">👨‍💼</div>
+          <h4>Sekretaris Desa</h4><p>Pemerintahan Desa</p>
+        </div>
+        <div class="org-item fade-up">
+          <div class="org-avatar" style="background:rgba(13,43,94,.15);">💼</div>
+          <h4>Kaur Keuangan</h4><p>Urusan Keuangan</p>
+        </div>
+        <div class="org-item fade-up">
+          <div class="org-avatar" style="background:rgba(229,57,53,.15);">📁</div>
+          <h4>Kaur Umum</h4><p>Tata Usaha & Umum</p>
+        </div>
+        <div class="org-item fade-up">
+          <div class="org-avatar" style="background:rgba(255,111,0,.15);">🏛️</div>
+          <h4>Kasi Pemerintahan</h4><p>Pelayanan Regulasi</p>
+        </div>
+        <div class="org-item fade-up">
+          <div class="org-avatar" style="background:rgba(30,136,229,.2);">🤝</div>
+          <h4>Kasi Kesejahteraan</h4><p>Sosial & Kesra</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-putih">
+      <div class="section-header fade-up">
+        <span class="label">📜 Sejarah</span>
+        <h2>Sejarah Desa Karanganom</h2>
+        <div class="garis-hias"></div>
+      </div>
+      <div style="max-width:720px;margin:0 auto;" class="fade-up">
+        <div class="profil-kartu-utama">
+          <p style="margin-bottom:14px;color:var(--abu-teks);">
+            Sebelum kemerdekaan Republik Indonesia, wilayah utara Kabupaten Klaten ini dikenal sebagai area produktif perkebunan kopi dan komoditas tembakau melati. Berdasarkan hasil musyawarah mufakat para tetua dan tokoh masyarakat, pasca-kemerdekaan disepakati penamaan <strong>Desa Karanganom</strong>. Nama ini diambil dari cerminan kobaran semangat para <em>nom-noman</em> (pemuda lokal) dalam merintis perjuangan wilayah.
+          </p>
+          <p style="margin-bottom:14px;color:var(--abu-teks); font-weight: 600;">
+            Silsilah Pemimpin / Kepala Desa Karanganom Sejak Awal Terbentuk:
+          </p>
+          <ul style="color:var(--abu-teks); margin-left: 20px; margin-bottom: 20px; line-height: 1.8;">
+            <li><strong>Atmotaroeno</strong> (Baroep Lurah) — Masa Jabatan Tahun 1942 – 1959</li>
+            <li><strong>Siswo Mintarjo</strong> — Masa Jabatan Tahun 1959 – 1985</li>
+            <li><strong>Suprapto</strong> — Masa Jabatan Tahun 1985 – 1993</li>
+            <li><strong>Widodo</strong> — Masa Jabatan Tahun 1993 – 2007</li>
+            <li><strong>Drs. Harjanta, SE</strong> — Masa Jabatan Tahun 2007 – 2020</li>
+            <li><strong>Tri Handayani, S.Pd.</strong> — Masa Jabatan Tahun 2020 – Sekarang</li>
+          </ul>
+          <p style="color:var(--abu-teks);">
+            Memasuki era keterbukaan informasi digital, Pemerintah Desa Karanganom bertransformasi penuh dalam penyajian data publik akurat, penyediaan fasilitas masyarakat, serta peluncuran website informasi guna memberikan kemudahan layanan bagi warga internal maupun publik.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🏡 Desa Karanganom</h3>
+        <p>Website resmi Pemerintah Desa Karanganom. Melayani dengan sepenuh hati.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html"> Beranda</a></li>
+          <li><a href="profil.html"> Profil Desa</a></li>
+          <li><a href="galeri.html"> Galeri</a></li>
+          <li><a href="unduhan.html"> Unduhan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📍 Jl. Dr Sutomo No 1, Karanganom</a></li>
+          <li><a href="#">📞 081225311150</a></li>
+          <li><a href="#">📧 desakaranganom.klatenutara@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <p>© <span id="tahun-footer"></span> <span>Desa Karanganom</span>. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan ❤️ oleh <span>Siswa PPLG SMK</span></p>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+  <button id="btn-atas" title="Kembali ke atas">▲</button>
+  <script src="main.js"></script>
+</body>
+</html>

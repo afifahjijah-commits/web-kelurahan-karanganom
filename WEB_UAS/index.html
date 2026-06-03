@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Desa Karanganom</title>
+  <meta name="description" content="Website Resmi Pemerintah Desa Karanganom, Kecamatan Klaten Utara, Klaten." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-logo">
+      <img src="assets/gambar/logoweb.png" alt="Logo Desa Karanganom">
+    </div>
+    <div class="splash-judul">Desa Karanganom</div>
+    <div class="splash-subjudul">Kec. Klaten Utara — Klaten, Jawa Tengah</div>
+    <div class="splash-bar"><div class="splash-bar-isi"></div></div>
+  </div>
+
+  <div id="toast-nav"></div>
+
+  <!-- Toast selamat datang (dikelola main.js) -->
+  <div id="toast-sambut"><span class="toast-sambut-pesan"></span><button class="toast-sambut-tutup">✕</button></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="assets/gambar/logoweb.png" alt="Logo Desa Karanganom">
+      </div>
+      <div class="brand-teks">
+        <h1>Desa Karanganom</h1>
+        <span>Kec. Klaten Utara</span>
+      </div>
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html"> Beranda</a></li>
+        <li><a href="profil.html"> Profil</a></li>
+        <li><a href="galeri.html"> Galeri</a></li>
+        <li><a href="unduhan.html"> Unduhan</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <div class="pengumuman-strip">
+    <div class="tag">📢 PENGUMUMAN</div>
+    <div class="marquee-wrap">
+      <p class="marquee-teks">
+        🎉 Selamat Datang di Website Resmi Desa Karanganom &nbsp;|&nbsp;
+        📋 Pelayanan "Tulus Duka": Akta Kematian Cepat dan Gratis Diserahkan Saat Pemakaman &nbsp;|&nbsp;
+        🚶‍♂️ Kegiatan Jalan Sehat Warga Terpusat di Area Lapangan Jokopuring &nbsp;|&nbsp;
+        💉 Posyandu Balita & Lansia: Rutin Bulanan untuk Warga Karanganom
+      </p>
+    </div>
+  </div>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-konten">
+        <div class="hero-badge"> Website Resmi Desa</div>
+        <h2>Selamat Datang di<br /><span>Desa Karanganom</span></h2>
+        <p>Desa yang maju, bersatu, dan sejahtera. Temukan informasi lengkap tentang pemerintahan, kegiatan, dan layanan desa kami.</p>
+        <div class="btn-grup">
+          <a href="profil.html" class="btn-primer">📖 Kenali Desa Kami</a>
+          <a href="unduhan.html" class="btn-sekunder">📥 Unduh Dokumen</a>
+        </div>
+        <div class="hero-stats" id="statistik">
+          <div class="stat-item">
+            <span class="stat-angka" data-target="3500">0</span>
+            <span class="stat-label">Penduduk</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" data-target="980">0</span>
+            <span class="stat-label">Kepala Keluarga</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" data-target="15">0</span>
+            <span class="stat-label">RT / RW</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-angka" data-target="1946">0</span>
+            <span class="stat-label">Tahun Berdiri</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-putih">
+      <div class="section-header fade-up">
+        <span class="label">✨ Layanan Kami</span>
+        <h2>Layanan Unggulan Desa</h2>
+        <div class="garis-hias"></div>
+        <p>Berbagai layanan administrasi dan sosial untuk warga desa.</p>
+      </div>
+      <div class="grid-3">
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-hijau">📋</div>
+          <h3>Administrasi Desa</h3>
+          <p>Pengurusan surat keterangan, domisili, usaha, dan dokumen kependudukan secara cepat dan mudah.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-kuning">🤝</div>
+          <h3>Pelayanan Tulus Duka</h3>
+          <p>Tata urus pelayanan administrasi duka cepat. Pembuatan akta kematian gratis yang diserahkan langsung pada hari pemakaman.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-biru">🌾</div>
+          <h3>Pemberdayaan Tani</h3>
+          <p>Program pelatihan pertanian, penyuluhan bibit unggul, dan bantuan alat tani untuk meningkatkan hasil panen.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-hijau">💸</div>
+          <h3>Pemberdayaan UMKM</h3>
+          <p>Dukungan permodalan, pelatihan keterampilan, dan pemasaran digital untuk mendorong pertumbuhan usaha mikro, kecil, dan menengah di desa.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-kuning">♻️</div>
+          <h3>Lingkungan Bersih</h3>
+          <p>Gotong royong rutin, bank sampah, dan program penghijauan untuk menjaga kelestarian lingkungan desa.</p>
+        </div>
+        <div class="kartu fade-up">
+          <div class="kartu-ikon ikon-merah">💻</div>
+          <h3>Digitalisasi Desa</h3>
+          <p>Website desa, sistem informasi warga, dan Wi-Fi gratis di balai desa sebagai wujud desa melek teknologi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-abu">
+      <div class="section-header fade-up">
+        <span class="label">📍 Lokasi</span>
+        <h2>Peta Lokasi Desa</h2>
+        <div class="garis-hias"></div>
+        <p>Temukan lokasi Desa Karanganom di Kecamatan Klaten Utara, Kabupaten Klaten, Jawa Tengah.</p>
+      </div>
+      <div class="peta-info-grid fade-up">
+        <div class="peta-info-kartu">
+          <h3>📌 Keterangan Lokasi</h3>
+          <ul>
+            <li>🏘️ Desa Karanganom, Kec. Klaten Utara</li>
+            <li>🏙️ Kabupaten Klaten</li>
+            <li>🗺️ Provinsi Jawa Tengah</li>
+            <li>📮 Kode Pos: 57438</li>
+            <li>📍 Jl. Dr Sutomo No 1, Karanganom</li>
+            <li>📞 081225311150</li>
+            <li>🕗 Buka: Senin–Jumat 08.00–15.00</li>
+          </ul>
+        </div>
+        <div class="peta-wrapper">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=110.6000%2C-7.7100%2C110.6400%2C-7.6800&layer=mapnik&marker=-7.6950%2C110.6210"
+            title="Peta Lokasi Desa Karanganom"
+            loading="lazy" allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:16px;" class="fade-up">
+        <a href="https://www.openstreetmap.org/?mlat=-7.6950&mlon=110.6210#map=14/-7.6950/110.6210"
+           target="_blank" rel="noopener"
+           style="color:var(--biru-tua);font-family:var(--font-judul);font-weight:600;font-size:.88rem;">
+          🗺️ Buka peta lebih besar di OpenStreetMap →
+        </a>
+      </p>
+    </section>
+
+    <section class="section section-hijau">
+      <div class="section-header fade-up">
+        <span class="label">📰 Terbaru</span>
+        <h2>Berita & Kegiatan Desa</h2>
+        <div class="garis-hias"></div>
+        <p>Informasi terkini seputar kegiatan dan program desa.</p>
+      </div>
+      <div class="grid-3">
+        <div class="kartu fade-up" style="border-top-color:var(--kuning);">
+          <div class="kartu-ikon ikon-kuning">🚶‍♂️</div>
+          <h3>Jalan Sehat Warga</h3>
+          <p>Kegiatan jalan sehat bersama seluruh elemen masyarakat Desa Karanganom yang berpusat di Lapangan Jokopuring.</p>
+        </div>
+        <div class="kartu fade-up" style="border-top-color:var(--oranye);">
+          <div class="kartu-ikon ikon-merah">🛍️</div>
+          <h3>Sambung Rasa UMKM</h3>
+          <p>Kunjungan jajaran Pemkab Klaten dalam rangka membina dan meninjau potensi komoditas kreatif warga lokal.</p>
+        </div>
+        <div class="kartu fade-up" style="border-top-color:var(--biru-aksen);">
+          <div class="kartu-ikon ikon-biru">💻</div>
+          <h3>Keterbukaan Informasi</h3>
+          <p>Transformasi digital administrasi guna mengoptimalkan PPID Desa dalam menyajikan info publik secara akurat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-putih" style="text-align:center;">
+      <div class="fade-up">
+        <h2 style="font-family:var(--font-judul);font-size:1.8rem;color:var(--biru-tua);margin-bottom:12px;">
+          Butuh Informasi Lebih Lanjut?
+        </h2>
+        <p style="color:var(--abu-teks);margin-bottom:28px;max-width:480px;margin-inline:auto;">
+          Kunjungi halaman profil untuk mengenal desa kami, atau unduh dokumen resmi yang tersedia.
+        </p>
+        <div class="btn-grup" style="justify-content:center;">
+          <a href="profil.html" class="btn-primer">👥 Lihat Profil Desa</a>
+          <a href="galeri.html" class="btn-sekunder" style="background:var(--biru-tua);color:#fff;border:none;padding:13px 30px;border-radius:50px;font-family:var(--font-judul);font-weight:600;">🖼️ Lihat Galeri</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🏡 Desa Karanganom</h3>
+        <p>Website resmi Pemerintah Desa Karanganom. Kami berkomitmen memberikan pelayanan terbaik dan informasi terbuka bagi seluruh warga desa.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html"> Beranda</a></li>
+          <li><a href="profil.html"> Profil Desa</a></li>
+          <li><a href="galeri.html"> Galeri</a></li>
+          <li><a href="unduhan.html"> Unduhan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📍 Jl. Dr Sutomo No 1, Karanganom</a></li>
+          <li><a href="#">📞 081225311150</a></li>
+          <li><a href="#">📧 desakaranganom.klatenutara@gmail.com</a></li>
+          <li><a href="#">🕗 Sen–Jum, 08.00–15.00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <p>© <span id="tahun-footer"></span> <span>Desa Karanganom</span>. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan ❤️ oleh <span>Siswa PPLG SMK</span></p>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+  <button id="btn-atas" title="Kembali ke atas">▲</button>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri — Desa Karanganom</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== GALERI GRID — layout foto beraturan ===== */
+
+    /* Grid 3 kolom setara, jarak konsisten */
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Setiap kartu foto: rasio 4:3, overflow tersembunyi */
+    .galeri-kartu {
+      position: relative;
+      aspect-ratio: 4 / 3;         /* Semua foto proporsi sama */
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sedang);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .galeri-kartu:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(13,43,94,0.18);
+    }
+
+    /* Foto mengisi penuh kotak tanpa gepeng */
+    .galeri-kartu img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;           /* Crop tengah agar proporsional */
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .galeri-kartu:hover img {
+      transform: scale(1.08);      /* Zoom halus saat hover */
+    }
+
+    /* Overlay teks di bawah foto, muncul saat hover */
+    .galeri-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(13,43,94,0.92), transparent);
+      color: white;
+      padding: 32px 16px 14px;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .galeri-kartu:hover .galeri-overlay { opacity: 1; transform: translateY(0); }
+    .galeri-overlay h4 {
+      font-family: var(--font-judul);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .galeri-overlay span { font-size: 0.78rem; opacity: 0.8; }
+
+    /* Responsive: 2 kolom di tablet, 1 kolom di HP */
+    @media (max-width: 900px) { .galeri-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .galeri-grid { grid-template-columns: 1fr; } }
+
+    /* ===== LIGHTBOX — tampilan foto fullscreen ===== */
+    #lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.9);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #lightbox.aktif { display: flex; }
+
+    #lightbox-konten {
+      position: relative;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Gambar di lightbox: tampil penuh tanpa gepeng */
+    #lightbox-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111;
+    }
+    #lightbox-placeholder img {
+      width: 100%; height: 100%;
+      object-fit: contain;         /* Tampilkan gambar utuh tanpa crop */
+    }
+
+    #lightbox-keterangan {
+      color: white;
+      font-family: var(--font-judul);
+      font-weight: 600;
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    /* Tombol tutup lightbox (pojok kanan atas) */
+    #lightbox-tutup {
+      position: absolute;
+      top: -16px; right: -16px;
+      width: 38px; height: 38px;
+      background: var(--biru-utama);
+      color: white;
+      border: none; border-radius: 50%;
+      font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      transition: var(--transisi);
+    }
+    #lightbox-tutup:hover { background: var(--oranye); transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <!-- Splash screen loading -->
+  <div id="splash">
+    <div class="splash-logo">
+      <img src="assets/gambar/logoweb.png" alt="Logo Desa">
+    </div>
+    <div class="splash-judul">Galeri Desa</div>
+    <div class="splash-subjudul">Desa Karanganom — Klaten, Jawa Tengah</div>
+    <div class="splash-bar"><div class="splash-bar-isi"></div></div>
+  </div>
+
+  <!-- Toast navigasi halaman -->
+  <div id="toast-nav"></div>
+
+  <!-- Toast selamat datang (dikelola oleh main.js fungsi pesanSelamatDatang) -->
+  <div id="toast-sambut">
+    <span class="toast-sambut-pesan"></span>
+    <button class="toast-sambut-tutup">✕</button>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="assets/gambar/logoweb.png" alt="Logo Desa Karanganom"
+             onerror="this.style.display='none';this.parentElement.innerHTML='<span class=brand-icon-fallback>🏡</span>'">
+      </div>
+      <div class="brand-teks">
+        <h1>Desa Karanganom</h1>
+        <span>Kec. Klaten Utara</span>
+      </div>
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html"> Beranda</a></li>
+        <li><a href="profil.html"> Profil</a></li>
+        <li><a href="galeri.html"> Galeri</a></li>
+        <li><a href="unduhan.html"> Unduhan</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Banner halaman galeri -->
+  <section style="background:linear-gradient(135deg,#1A237E,var(--biru-tua),var(--biru-utama));padding:60px 5%;text-align:center;color:white;">
+    <div class="hero-badge" style="margin-bottom:14px;">🖼️ Dokumentasi</div>
+    <h2 style="font-family:var(--font-judul);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:10px;">
+      Galeri Foto Desa
+    </h2>
+    <p style="color:var(--biru-terang);font-size:.98rem;max-width:500px;margin:0 auto;">
+      Kumpulan dokumentasi kegiatan, potensi alam, dan momen bersejarah Desa Karanganom.
+    </p>
+  </section>
+
+  <main>
+    <section class="section section-abu">
+
+      <!-- Grid foto galeri: klik untuk buka lightbox -->
+      <div class="galeri-grid">
+
+        <div class="galeri-kartu fade-up" onclick="bukaLightbox(this)" data-judul="Jalan Sehat Warga">
+          <img src="assets/gambar/jalansehat.jpg" alt="Jalan Sehat">
+          <div class="galeri-overlay">
+            <h4>Jalan Sehat Warga</h4>
+            <span>📅 Agustus · Lapangan Jokopuring</span>
+          </div>
+        </div>
+
+        <div class="galeri-kartu fade-up" onclick="bukaLightbox(this)" data-judul="Lahan Pertanian">
+          <img src="assets/gambar/petani.jpg" alt="Pertanian">
+          <div class="galeri-overlay">
+            <h4>Lahan Pertanian</h4>
+            <span>🌿 Potensi Desa · Komoditas</span>
+          </div>
+        </div>
+
+        <div class="galeri-kartu fade-up" onclick="bukaLightbox(this)" data-judul="Kunjungan Bupati Klaten">
+          <img src="assets/gambar/bupati.jpg" alt="Kunjungan Bupati">
+          <div class="galeri-overlay">
+            <h4>Kunjungan Bupati Klaten</h4>
+            <span>🌿 Produk Kreatif Warga</span>
+          </div>
+        </div>
+
+        <div class="galeri-kartu fade-up" onclick="bukaLightbox(this)" data-judul="Kesehatan Masyarakat – Posyandu">
+          <img src="assets/gambar/posyandu.jpg" alt="Posyandu">
+          <div class="galeri-overlay">
+            <h4>Kesehatan Masyarakat</h4>
+            <span>📅 Rutin Bulanan · PKK</span>
+          </div>
+        </div>
+
+        <div class="galeri-kartu fade-up" onclick="bukaLightbox(this)" data-judul="Kantor Pemerintah Desa">
+          <img src="assets/gambar/hero.jpg" alt="Balai Desa">
+          <div class="galeri-overlay">
+            <h4>Kantor Pemerintah</h4>
+            <span>🏗️ Pusat Pelayanan Administrasi</span>
+          </div>
+        </div>
+
+        <div class="galeri-kartu fade-up" onclick="bukaLightbox(this)" data-judul="Gotong Royong Warga">
+          <img src="assets/gambar/gotongroyong.jpg" alt="Gotong Royong">
+          <div class="galeri-overlay">
+            <h4>Gotong Royong Warga</h4>
+            <span>📅 Aksi Bersih Lingkungan</span>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="text-align:center;color:var(--abu-teks);font-size:.84rem;margin-top:28px;" class="fade-up">
+        💡 Klik foto untuk memperbesar.
+      </p>
+    </section>
+  </main>
+
+  <!-- Lightbox: overlay foto besar saat diklik -->
+  <div id="lightbox" onclick="tutupLightbox(event)">
+    <div id="lightbox-konten">
+      <button id="lightbox-tutup" onclick="tutupLightbox()">✕</button>
+      <div id="lightbox-placeholder"></div>
+      <p id="lightbox-keterangan"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🏡 Desa Karanganom</h3>
+        <p>Dokumentasi visual kegiatan dan potensi desa kami.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html"> Beranda</a></li>
+          <li><a href="profil.html"> Profil Desa</a></li>
+          <li><a href="galeri.html"> Galeri</a></li>
+          <li><a href="unduhan.html"> Unduhan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📍 Jl. Dr Sutomo No 1, Karanganom</a></li>
+          <li><a href="#">📞 081225311150</a></li>
+          <li><a href="#">📧 desakaranganom.klatenutara@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <p>© <span id="tahun-footer"></span> Desa Karanganom. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan ❤️ oleh Siswa PPLG SMK</p>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+  <button id="btn-atas" title="Kembali ke atas">▲</button>
+  <script src="main.js"></script>
+  <script>
+    /* ===== LIGHTBOX: buka & tutup foto ukuran penuh ===== */
+
+    /* Buka lightbox: ambil src gambar dari kartu yang diklik */
+    function bukaLightbox(el) {
+      const judul = el.getAttribute('data-judul') || 'Foto Galeri';
+      const src   = el.querySelector('img').getAttribute('src');
+
+      document.getElementById('lightbox-placeholder').innerHTML =
+        `<img src="${src}" alt="${judul}">`;
+      document.getElementById('lightbox-keterangan').textContent = judul;
+      document.getElementById('lightbox').classList.add('aktif');
+      document.body.style.overflow = 'hidden'; /* Kunci scroll saat lightbox terbuka */
+    }
+
+    /* Tutup lightbox: klik di luar konten atau tombol ✕ */
+    function tutupLightbox(event) {
+      if (event && event.target.closest('#lightbox-konten') && !event.target.closest('#lightbox-tutup')) return;
+      document.getElementById('lightbox').classList.remove('aktif');
+      document.body.style.overflow = '';
+    }
+
+    /* Tutup lightbox juga saat tekan tombol Escape */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') tutupLightbox(); });
+  </script>
+</body>
+</html>

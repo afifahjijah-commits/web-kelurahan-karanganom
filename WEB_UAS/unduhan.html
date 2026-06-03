@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unduhan — Desa Karanganom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-logo">
+      <img src="assets/gambar/logoweb.png" alt="Logo Desa">
+    </div>
+    <div class="splash-judul">Pusat Unduhan</div>
+    <div class="splash-subjudul">Desa Karanganom — Klaten, Jawa Tengah</div>
+    <div class="splash-bar"><div class="splash-bar-isi"></div></div>
+  </div>
+
+  <div id="toast-nav"></div>
+
+  <!-- Toast selamat datang (dikelola main.js) -->
+  <div id="toast-sambut"><span class="toast-sambut-pesan"></span><button class="toast-sambut-tutup">✕</button></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="assets/gambar/logoweb.png" alt="Logo Desa Karanganom">
+      </div>
+      <div class="brand-teks">
+        <h1>Desa Karanganom</h1>
+        <span>Kec. Klaten Utara</span>
+      </div>
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html"> Beranda</a></li>
+        <li><a href="profil.html"> Profil</a></li>
+        <li><a href="galeri.html"> Galeri</a></li>
+        <li><a href="unduhan.html"> Unduhan</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <section style="background:linear-gradient(135deg,var(--biru-tua),var(--biru-utama),#0077B6);padding:60px 5%;text-align:center;color:white;">
+    <div class="hero-badge" style="margin-bottom:14px;background:rgba(255,255,255,.2);color:#fff;">📥 Dokumen Resmi</div>
+    <h2 style="font-family:var(--font-judul);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:10px;">
+      Pusat Unduhan Desa
+    </h2>
+    <p style="color:var(--biru-terang);font-size:.98rem;max-width:520px;margin:0 auto;">
+      Unduh berkas informasi transparan, dokumen pengumuman resmi, dan infografis dari Pemerintah Desa Karanganom secara gratis.
+    </p>
+  </section>
+
+  <main>
+    <section class="section section-abu">
+
+      <!-- KATEGORI: DESAIN GRAFIS -->
+      <div class="unduhan-kategori fade-up">
+        <div class="unduhan-kategori-header">
+          <div class="unduhan-kategori-ikon unduhan-ikon-grafis">🎨</div>
+          <div>
+            <span class="label">Desain Grafis</span>
+            <h2>Flyer &amp; Promosi Kegiatan</h2>
+          </div>
+        </div>
+        <div class="garis-hias" style="margin-left:0;margin-bottom:32px;"></div>
+      </div>
+
+      <div class="unduhan-grid">
+
+        <div class="unduhan-kartu fade-up">
+          <div class="unduhan-kartu-thumb unduhan-thumb-biru">
+            <span class="unduhan-thumb-ikon">🚶‍♂️</span>
+            <span class="unduhan-badge-format unduhan-fmt-jpg">JPG</span>
+          </div>
+          <div class="unduhan-kartu-body">
+            <h3>Flyer Kegiatan</h3>
+            <p>Poster publikasi agenda kegiatan masyarakat.</p>
+            <div class="unduhan-meta-row">
+              <span class="unduhan-chip">📦 ~118 KB</span>
+              <span class="unduhan-chip">📅 Kegiatan Terkini</span>
+            </div>
+          </div>
+          <a href="assets/gambar/flyer.jpg" download="flyer.jpg"
+             class="btn-unduh" data-nama="Flyer">
+            ⬇️ Unduh Flyer (.jpg)
+          </a>
+        </div>
+
+      </div>
+
+      <div class="unduhan-divider"></div>
+
+      <!-- KATEGORI: DOKUMEN RESMI -->
+      <div class="unduhan-kategori fade-up">
+        <div class="unduhan-kategori-header">
+          <div class="unduhan-kategori-ikon unduhan-ikon-dokumen">📑</div>
+          <div>
+            <span class="label">Dokumen Resmi</span>
+            <h2>Pengumuman &amp; Produk Hukum Desa</h2>
+          </div>
+        </div>
+        <div class="garis-hias" style="margin-left:0;margin-bottom:32px;"></div>
+      </div>
+
+      <div class="unduhan-grid">
+
+        <div class="unduhan-kartu fade-up">
+          <div class="unduhan-kartu-thumb unduhan-thumb-biru-muda">
+            <span class="unduhan-thumb-ikon">📄</span>
+            <span class="unduhan-badge-format unduhan-fmt-pdf">PDF</span>
+          </div>
+          <div class="unduhan-kartu-body">
+            <h3>Undangan Posyandu</h3>
+            <p>Layanan Posyandu, pantau tumbuh anak.</p>
+            <div class="unduhan-meta-row">
+              <span class="unduhan-chip">📦 ~119 KB</span>
+              <span class="unduhan-chip unduhan-chip-biru">🔖 Layanan Utama</span>
+            </div>
+          </div>
+          <a href="assets/surat/surat.pdf" download="surat.pdf"
+             class="btn-unduh btn-unduh-biru" data-nama="undangan">
+            ⬇️ Unduh Dokumen (.pdf)
+          </a>
+        </div>
+      </div>
+
+      <!-- CARA UNDUH -->
+      <div class="cara-unduh fade-up">
+        <div class="cara-unduh-header">
+          <span class="cara-unduh-ikon">📋</span>
+          <h3>Cara Mengunduh Dokumen</h3>
+        </div>
+        <ol class="cara-unduh-list">
+          <li><span class="cara-step">1</span> Klik tombol <strong>"Unduh"</strong> pada dokumen yang diinginkan.</li>
+          <li><span class="cara-step">2</span> Browser akan otomatis mengunduh file ke folder <strong>Downloads</strong> di perangkat Anda.</li>
+          <li><span class="cara-step">3</span> Untuk file <strong>.pdf</strong>, buka dengan Adobe Acrobat Reader atau browser Anda.</li>
+          <li><span class="cara-step">4</span> Untuk file <strong>.jpg</strong>, buka dengan aplikasi foto di perangkat Anda.</li>
+          <li><span class="cara-step">5</span> Jika mengalami kendala, hubungi Kantor Desa di <strong>081225311150</strong>.</li>
+        </ol>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🏡 Desa Karanganom</h3>
+        <p>Semua dokumen yang tersedia di halaman ini adalah dokumen resmi yang diterbitkan oleh Pemerintah Desa Karanganom.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html"> Beranda</a></li>
+          <li><a href="profil.html"> Profil Desa</a></li>
+          <li><a href="galeri.html"> Galeri</a></li>
+          <li><a href="unduhan.html"> Unduhan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📍 Jl. Dr Sutomo No 1, Karanganom</a></li>
+          <li><a href="#">📞 081225311150</a></li>
+          <li><a href="#">📧 desakaranganom.klatenutara@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <p>© <span id="tahun-footer"></span> <span>Desa Karanganom</span>. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan ❤️ oleh <span>Siswa PPLG SMK</span></p>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+  <button id="btn-atas" title="Kembali ke atas">▲</button>
+  <script src="main.js"></script>
+</body>
+</html>
